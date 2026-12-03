@@ -1,0 +1,306 @@
+.wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.back {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    opacity: .7;
+    margin-bottom: 12px;
+}
+
+.back:hover {
+    opacity: 1;
+}
+
+/* ---------- الكارتين ---------- */
+.grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: start;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(128, 128, 128, .3);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.ai {
+    border: none;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #a855f7 50%, #ec4899);
+    box-shadow: 0 18px 40px -12px rgba(168, 85, 247, .55);
+}
+
+.ai:hover {
+    box-shadow: 0 26px 50px -12px rgba(168, 85, 247, .75);
+}
+
+.manual:hover {
+    border-color: rgba(128, 128, 128, .7);
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .35);
+}
+
+.glow {
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .35), transparent 45%);
+    animation: spin 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.icon {
+    position: relative;
+    font-size: 42px;
+}
+
+.title {
+    position: relative;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.desc {
+    position: relative;
+    font-size: 14px;
+    opacity: .85;
+}
+
+.chips {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.chips i {
+    font-style: normal;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(4px);
+}
+
+/* ---------- لوحة الـ AI ---------- */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.panelTitle {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.types {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.type {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+    text-align: start;
+    padding: 16px;
+    border-radius: 16px;
+    border: 2px solid rgba(128, 128, 128, .3);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.type:hover {
+    border-color: #a855f7;
+}
+
+.typeOn {
+    border-color: #a855f7;
+    background: linear-gradient(135deg, rgba(99, 102, 241, .15), rgba(236, 72, 153, .15));
+}
+
+.typeIcon {
+    font-size: 26px;
+}
+
+.type small {
+    opacity: .7;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.primary {
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6366f1, #a855f7 50%, #ec4899);
+    transition: opacity .2s, transform .2s;
+}
+
+.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.primary:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.error {
+    color: #ef4444;
+}
+
+/* ---------- المعاينة ---------- */
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.q {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(128, 128, 128, .3);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opt {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, .3);
+}
+
+.optOk {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, .12);
+}
+
+.expl {
+    opacity: .7;
+}
+
+/* ---------- الفلاش كاردز ---------- */
+.flashWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.flash {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 480px;
+    height: 260px;
+    cursor: pointer;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .5s;
+    transform-style: preserve-3d;
+}
+
+.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.faceFront {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+}
+
+.faceBack {
+    background: linear-gradient(135deg, #ec4899, #f97316);
+    transform: rotateY(180deg);
+}
+
+.counter {
+    opacity: .7;
+    font-size: 14px;
+}
+
+.nav {
+    display: flex;
+    gap: 10px;
+}
+
+.nav button {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(128, 128, 128, .4);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav button:disabled {
+    opacity: .35;
+    cursor: default;
+}
